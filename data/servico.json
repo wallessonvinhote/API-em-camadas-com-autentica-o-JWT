@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nome": "Formatação de Computador", "preco": 120.0, "duracaoHoras": 3 },
+  { "id": 2, "nome": "Instalação de Rede", "preco": 350.0, "duracaoHoras": 6 },
+  { "id": 3, "nome": "Manutenção Preventiva", "preco": 90.0, "duracaoHoras": 2 }
+]

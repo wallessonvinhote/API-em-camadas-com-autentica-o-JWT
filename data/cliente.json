@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nome": "Ana Souza", "email": "ana.souza@email.com", "telefone": "(92) 99111-2233" },
+  { "id": 2, "nome": "Bruno Lima", "email": "bruno.lima@email.com", "telefone": "(92) 99222-3344" },
+  { "id": 3, "nome": "Carla Mendes", "email": "carla.mendes@email.com", "telefone": "(92) 99333-4455" }
+]

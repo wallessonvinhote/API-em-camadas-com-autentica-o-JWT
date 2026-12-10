@@ -1,0 +1,5 @@
+[
+  { "cod": 1, "nome": "Teclado Mecânico", "preco": 249.9, "estoque": 15 },
+  { "cod": 2, "nome": "Mouse Sem Fio", "preco": 89.9, "estoque": 40 },
+  { "cod": 3, "nome": "Monitor 24 polegadas", "preco": 899.0, "estoque": 8 }
+]

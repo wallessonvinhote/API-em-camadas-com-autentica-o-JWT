@@ -1,0 +1,24 @@
+{
+  "name": "projeto-api-camadas",
+  "version": "2.0.0",
+  "description": "API de Gerenciamento de Clientes, Produtos e Serviços com arquitetura em camadas e autenticação/autorização JWT",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/www.js",
+    "dev": "node --watch ./bin/www.js"
+  },
+  "keywords": [
+    "express",
+    "jwt",
+    "bcryptjs",
+    "camadas"
+  ],
+  "author": "Wallesson Vinhote",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

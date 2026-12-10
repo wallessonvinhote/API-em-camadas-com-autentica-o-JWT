@@ -1,0 +1,497 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-09T22:50:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_api_camadas",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "API Camadas + JWT",
+      "description": "Atividade: Arquitetura em Camadas e JWT",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base_api",
+      "_type": "environment",
+      "parentId": "wrk_api_camadas",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000"
+      }
+    },
+    {
+      "_id": "fld_1",
+      "_type": "request_group",
+      "parentId": "wrk_api_camadas",
+      "name": "1 - Login",
+      "metaSortKey": -1000
+    },
+    {
+      "_id": "fld_2",
+      "_type": "request_group",
+      "parentId": "wrk_api_camadas",
+      "name": "2 - Prints da atividade",
+      "metaSortKey": -990
+    },
+    {
+      "_id": "fld_3",
+      "_type": "request_group",
+      "parentId": "wrk_api_camadas",
+      "name": "3 - Clientes",
+      "metaSortKey": -980
+    },
+    {
+      "_id": "fld_4",
+      "_type": "request_group",
+      "parentId": "wrk_api_camadas",
+      "name": "4 - Produtos",
+      "metaSortKey": -970
+    },
+    {
+      "_id": "fld_5",
+      "_type": "request_group",
+      "parentId": "wrk_api_camadas",
+      "name": "5 - Servicos",
+      "metaSortKey": -960
+    },
+    {
+      "_id": "req_login_admin",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "Login admin (200)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@empresa.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "authentication": {},
+      "metaSortKey": -990,
+      "parameters": []
+    },
+    {
+      "_id": "req_login_operador",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "Login operador (200)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"operador@empresa.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "authentication": {},
+      "metaSortKey": -980,
+      "parameters": []
+    },
+    {
+      "_id": "req_print_401",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Criar cliente SEM token (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/cliente/create",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Cliente Teste\"\n}"
+      },
+      "authentication": {},
+      "metaSortKey": -970,
+      "parameters": []
+    },
+    {
+      "_id": "req_print_403",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Deletar cliente com OPERADOR (403)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/cliente/delete/1",
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -960,
+      "parameters": []
+    },
+    {
+      "_id": "req_print_200",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Deletar cliente com ADMIN (200)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/cliente/delete/1",
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -950,
+      "parameters": []
+    },
+    {
+      "_id": "req_cli_list",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Listar clientes (publico)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/cliente",
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "metaSortKey": -940,
+      "parameters": []
+    },
+    {
+      "_id": "req_cli_create",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Criar cliente (operador)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/cliente/create",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Diego Ramos\",\n  \"email\": \"diego@email.com\",\n  \"telefone\": \"(92) 99444-5566\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -930,
+      "parameters": []
+    },
+    {
+      "_id": "req_cli_put",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Atualizar cliente PUT",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/cliente/update/2",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Bruno Lima Silva\",\n  \"email\": \"bruno.silva@email.com\",\n  \"telefone\": \"(92) 99222-3344\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -920,
+      "parameters": []
+    },
+    {
+      "_id": "req_cli_patch",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Atualizar cliente PATCH",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/cliente/update/2",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"telefone\": \"(92) 98888-7777\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -910,
+      "parameters": []
+    },
+    {
+      "_id": "req_cli_del",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Deletar cliente (admin)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/cliente/delete/3",
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -900,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_list",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Listar produtos (publico)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produto",
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "metaSortKey": -890,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_create",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Criar produto (operador)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto/create",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Webcam Full HD\",\n  \"preco\": 159.9,\n  \"estoque\": 10\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -880,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_invalid",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Criar produto preco 0 (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto/create",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Produto invalido\",\n  \"preco\": 0\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -870,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_put",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Atualizar produto PUT /:cod",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/produto/update/2",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Mouse Gamer\",\n  \"preco\": 129.9,\n  \"estoque\": 20\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -860,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_patch",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Atualizar produto PATCH /:cod",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/produto/update/2",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"preco\": 119.9\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -850,
+      "parameters": []
+    },
+    {
+      "_id": "req_pro_del",
+      "_type": "request",
+      "parentId": "fld_4",
+      "name": "Deletar produto (admin)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produto/delete/3",
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -840,
+      "parameters": []
+    },
+    {
+      "_id": "req_ser_list",
+      "_type": "request",
+      "parentId": "fld_5",
+      "name": "Listar servicos (publico)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/servico",
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "metaSortKey": -830,
+      "parameters": []
+    },
+    {
+      "_id": "req_ser_create",
+      "_type": "request",
+      "parentId": "fld_5",
+      "name": "Criar servico (operador)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/servico/create",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Backup de Dados\",\n  \"preco\": 80,\n  \"duracaoHoras\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -820,
+      "parameters": []
+    },
+    {
+      "_id": "req_ser_put",
+      "_type": "request",
+      "parentId": "fld_5",
+      "name": "Atualizar servico PUT",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/servico/update/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Formatacao Completa\",\n  \"preco\": 150,\n  \"duracaoHoras\": 4\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -810,
+      "parameters": []
+    },
+    {
+      "_id": "req_ser_patch",
+      "_type": "request",
+      "parentId": "fld_5",
+      "name": "Atualizar servico PATCH",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/servico/update/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"preco\": 140\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_operador', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -800,
+      "parameters": []
+    },
+    {
+      "_id": "req_ser_del",
+      "_type": "request",
+      "parentId": "fld_5",
+      "name": "Deletar servico (admin)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/servico/delete/3",
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+        "prefix": "Bearer"
+      },
+      "metaSortKey": -790,
+      "parameters": []
+    }
+  ]
+}
